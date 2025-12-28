@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Zaoplays | Statistik</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{background:#000;color:white;font-family:Inter}
+.glow{box-shadow:0 0 25px cyan}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center">
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+  <div class="bg-slate-900 p-10 rounded-3xl glow">
+    <h3 id="subs" class="text-6xl font-extrabold text-cyan-400">0</h3>
+    <p>Subscribers</p>
+  </div>
+
+  <div class="bg-slate-900 p-10 rounded-3xl glow">
+    <h3 class="text-6xl font-extrabold text-pink-400">120+</h3>
+    <p>Video</p>
+  </div>
+
+  <div class="bg-slate-900 p-10 rounded-3xl glow">
+    <h3 class="text-6xl font-extrabold text-yellow-400">100K+</h3>
+    <p>Total Views</p>
+  </div>
+
+</div>
+
+<script>
+const el = document.getElementById("subs");
+let count = 0;
+const target = 1827; // fallback
+
+fetch("https://www.googleapis.com/youtube/v3/channels?part=statistics&id=UCy09GdIDK4T4_iJ40JGWmTQ&key=AIzaSyAqgaYMl779LsewvZMrkbrIYHQ2FUsUTTk")
+.then(r=>r.json())
+.then(d=>{
+  if(d.items){
+    animate(+d.items[0].statistics.subscriberCount);
+  } else animate(target);
+})
+.catch(()=>animate(target));
+
+function animate(target){
+  const i=setInterval(()=>{
+    count+=Math.ceil(target/60);
+    if(count>=target){count=target;clearInterval(i)}
+    el.textContent=count.toLocaleString();
+  },30);
+}
+</script>
+
+</body>
+</html>

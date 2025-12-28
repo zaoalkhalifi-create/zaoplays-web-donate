@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaoplays | Cyber Creator</title>
+
+<meta name="description" content="Zaoplays Official • Meme Kucing • Hiburan • Donasi & Dukungan • Shorts • Hiburan Lucu">
+<meta name="keywords" content="Zaoplays, meme kucing, shorts lucu, youtube indonesia">
+<meta name="theme-color" content="#00ffff">
+
+<meta property="og:title" content="Zaoplays Official">
+<meta property="og:description" content="Subscribe Zaoplays untuk meme kucing & hiburan seru">
+<meta property="og:image" content="https://domainkamu.com/Screenshot%202025-12-28%20121258.png">
+<meta property="og:type" content="website">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==== STYLING ==== */
+@keyframes pulseNeon {
+  0% { box-shadow: 0 0 10px red; }
+  50% { box-shadow: 0 0 30px red; }
+  100% { box-shadow: 0 0 10px red; }
+}
+.subscribe-anim {
+  animation: pulseNeon 2s infinite;
+  position: relative;
+  overflow: hidden;
+}
+.subscribe-anim::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle, rgba(255,255,255,.4), transparent 60%);
+  opacity:0;
+  transition:.4s;
+}
+.subscribe-anim:hover::after { opacity:.6; }
+
+body {
+  font-family:'Inter',sans-serif;
+  background:#000;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;
+  background:radial-gradient(circle,#020617,#000);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  animation:fadeOut 1s ease forwards;
+  animation-delay:3s;
+}
+@keyframes glitch{
+  0%{text-shadow:2px 0 cyan}
+  50%{text-shadow:-2px 0 magenta}
+  100%{text-shadow:2px 0 cyan}
+}
+@keyframes fadeOut{to{opacity:0;pointer-events:none}}
+
+canvas{position:fixed;inset:0;z-index:-1}
+.neon{text-shadow:0 0 10px cyan,0 0 30px cyan}
+.tilt{transform-style:preserve-3d;transition:.15s}
+
+.donate-card{
+  background:#020617;
+  padding:2rem;
+  border-radius:1.5rem;
+  border:1px solid rgba(0,255,255,.3);
+  transition:.3s;
+  box-shadow:0 0 20px rgba(0,255,255,.15);
+}
+.donate-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 0 40px cyan;
+}
+.donate-card h3{
+  font-size:1.2rem;
+  font-weight:800;
+}
+.donate-card p{
+  font-size:.9rem;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <h1 class="text-6xl font-extrabold neon animate-pulse" style="animation:glitch .8s infinite">
+    ZAOPLAYS
+  </h1>
+</div>
+
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<header class="pt-32 pb-24 text-center">
+  <div class="mx-auto w-36 h-36 rounded-full overflow-hidden border-4 border-cyan-400 shadow-xl tilt">
+    <img src="Screenshot%202025-12-28%20121258.png" class="w-full h-full object-cover">
+  </div>
+
+  <h1 class="text-6xl font-extrabold mt-8 neon">Zaoplays</h1>
+  <p class="text-slate-400 mt-4 text-lg">Meme Kucing • Hiburan • Cyber Creator</p>
+
+  <div class="mt-10 flex justify-center gap-4 flex-wrap">
+    <a href="https://www.youtube.com/@AdaZao" target="_blank"
+      class="bg-red-600 px-10 py-4 rounded-full font-bold hover:scale-110 transition tilt subscribe-anim">
+      Subscribe
+    </a>
+
+    <a href="stats.html"
+      class="bg-slate-800 px-10 py-4 rounded-full font-bold hover:scale-110 transition tilt">
+      Statistik
+    </a>
+  </div>
+</header>
+
+<!-- DONATION -->
+<section id="donation" class="max-w-6xl mx-auto px-6 py-24 text-center">
+  <h2 class="text-4xl font-bold neon mb-4">💖 Dukung Zaoplays</h2>
+  <p class="text-slate-400 mb-12">
+    Donasi kamu bikin Zaoplays terus upload meme kucing absurd 🐱
+  </p>
+
+  <div class="flex flex-col md:flex-row justify-center gap-6 max-w-2xl mx-auto">
+
+    <!-- SAWERIA -->
+    <a href="https://saweria.co/dinovel" target="_blank" class="donate-card">
+      <img src="Screenshot 2025-12-28 150133.png" class="h-12 mx-auto mb-4">
+      <h3>Saweria</h3>
+      <p>Donasi lokal Indonesia 🇮🇩</p>
+    </a>
+
+
+  </div>
+</section>
+
+<!-- QR POPUP -->
+<div id="qrModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+  <div class="bg-slate-900 p-6 rounded-xl text-center border border-cyan-400">
+    <h3 class="text-xl font-bold neon mb-4">Scan QRIS</h3>
+    <img src="QRIS_KAMU.png" class="w-64 mx-auto rounded-lg">
+    <button onclick="closeQR()" class="mt-6 px-6 py-2 bg-cyan-500 rounded-full font-bold">
+      Tutup
+    </button>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats" class="max-w-4xl mx-auto py-24 text-center">
+  <h2 class="text-4xl font-bold mb-10 neon">LIVE YOUTUBE STATS</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-slate-900 p-8 rounded-2xl tilt">
+      <h3 id="subs" class="text-5xl font-extrabold text-cyan-400">---</h3>
+      <p class="text-slate-400">Subscribers</p>
+    </div>
+    <div class="bg-slate-900 p-8 rounded-2xl tilt">
+      <h3 class="text-5xl font-extrabold text-pink-400">120+</h3>
+      <p class="text-slate-400">Video</p>
+    </div>
+    <div class="bg-slate-900 p-8 rounded-2xl tilt">
+      <h3 class="text-5xl font-extrabold text-yellow-400">100K+</h3>
+      <p class="text-slate-400">Total Views</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="text-center text-slate-500 py-12">
+  © 2025 Zaoplays • web
+</footer>
+
+<!-- ==== SCRIPT ==== -->
+<script>
+lucide.createIcons();
+
+/* PARTICLES */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let w,h;
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+
+let particles=[...Array(150)].map(()=>( {
+  x:Math.random()*w,y:Math.random()*h,
+  vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4
+}));
+
+(function draw(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.fillStyle='rgba(0,255,255,.8)';
+    ctx.fillRect(p.x,p.y,2,2);
+    particles.forEach(o=>{
+      const d=Math.hypot(p.x-o.x,p.y-o.y);
+      if(d<100){
+        ctx.strokeStyle=`rgba(0,255,255,${1-d/100})`;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(o.x,o.y);ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* TILT */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.onmousemove=e=>{
+    const r=el.getBoundingClientRect();
+    el.style.transform=`rotateX(${-(e.offsetY/r.height-.5)*12}deg)
+                        rotateY(${(e.offsetX/r.width-.5)*12}deg)`;
+  };
+  el.onmouseleave=()=>el.style.transform='';
+});
+
+/* LIVE YOUTUBE API + ANIMATION */
+const API_KEY="AIzaSyAqgaYMl779LsewvZMrkbrIYHQ2FUsUTTk";
+const CHANNEL_ID="UCy09GdIDK4T4_iJ40JGWmTQ";
+
+const subsEl=document.getElementById("subs");
+let currentSubs=0;
+
+async function loadSubs(){
+  try{
+    const r=await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${API_KEY}`);
+    const d=await r.json();
+    if(!d.items) throw 0;
+    animateSubs(+d.items[0].statistics.subscriberCount);
+  }catch{
+    subsEl.textContent="HIDDEN";
+  }
+}
+
+function animateSubs(target){
+  const step=Math.max(1,Math.floor((target-currentSubs)/40));
+  const i=setInterval(()=>{
+    currentSubs+=step;
+    if(currentSubs>=target){currentSubs=target;clearInterval(i)}
+    subsEl.textContent=currentSubs.toLocaleString();
+  },30);
+}
+
+loadSubs();
+setInterval(loadSubs,60000);
+
+/* ==== QRIS POPUP ==== */
+function openQR() {
+  document.getElementById('qrModal').classList.remove('hidden');
+  document.getElementById('qrModal').classList.add('flex');
+}
+
+function closeQR() {
+  document.getElementById('qrModal').classList.remove('flex');
+  document.getElementById('qrModal').classList.add('hidden');
+}
+</script>
+
+</body>
+</html>
