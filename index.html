@@ -20,6 +20,69 @@
 
 <style>
 /* ==== STYLING ==== */
+
+/* ==== TIKTOK LOGO ==== */
+.tiktok-logo {
+  position: absolute; /* ganti dari fixed */
+  top: 20px;          /* jarak dari atas container */
+  right: 20px;        /* jarak dari kanan container */
+  width: 60px;
+  height: 60px;
+  z-index: 999;
+}
+
+.tiktok-container {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  transition: all 0.5s ease;
+}
+
+.tiktok-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.5s ease;
+  animation: floatTik 3s ease-in-out infinite;
+}
+
+.tiktok-text {
+  transition: all 0.5s ease, text-shadow 0.5s ease;
+}
+
+.tiktok-container:hover .tiktok-img {
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 0 15px #00f2ff, 0 0 30px #ff00ff;
+  animation: floatTikHover 1s infinite alternate;
+}
+
+.tiktok-logo:hover .tiktok-text {
+  text-shadow: 0 0 10px #00f2ff, 0 0 25px #ff00ff;
+  transform: scale(1.1);
+}
+
+/* FLOAT ANIMASI */
+@keyframes floatTik {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes floatTikHover {
+  0%,100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-8px) rotate(7deg); }
+}
+
+/* TOOLTIP */
+.tiktok-container .tiktok-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.tiktok-container:hover .tiktok-tooltip {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
 @keyframes pulseNeon {
   0% { box-shadow: 0 0 10px red; }
   50% { box-shadow: 0 0 30px red; }
@@ -87,14 +150,141 @@ canvas{position:fixed;inset:0;z-index:-1}
   font-size:.9rem;
   color:#94a3b8;
 }
+
+/* ==== YOUTUBE LOGO ANIMASI ==== */
+.youtube-logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.youtube-container {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  transition: all 0.5s ease;
+}
+.youtube-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.5s ease;
+  animation: floatYT 3s ease-in-out infinite;
+}
+.youtube-text {
+  transition: all 0.5s ease, text-shadow 0.5s ease;
+}
+.youtube-container:hover .youtube-img {
+  transform: scale(1.2) rotate(-5deg);
+  box-shadow: 0 0 15px #ff0000, 0 0 30px #ff9900;
+  animation: floatYTHover 1s infinite alternate;
+}
+.youtube-logo:hover .youtube-text {
+  text-shadow: 0 0 10px #ff0000, 0 0 25px #ff9900;
+  transform: scale(1.1);
+}
+/* FLOAT ANIMASI YOUTUBE */
+@keyframes floatYT {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes floatYTHover {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(-7deg); }
+}
+/* TOOLTIP */
+.youtube-container .youtube-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.youtube-container:hover .youtube-tooltip {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
+/* ==== TIKTOK LOGO ==== */
+.tiktok-logo {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tiktok-container {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  transition: all 0.5s ease;
+}
+.tiktok-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.5s ease;
+  animation: floatTik 3s ease-in-out infinite;
+}
+.tiktok-text {
+  transition: all 0.5s ease, text-shadow 0.5s ease;
+}
+.tiktok-container:hover .tiktok-img {
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 0 15px #00f2ff, 0 0 30px #ff00ff;
+  animation: floatTikHover 1s infinite alternate;
+}
+.tiktok-logo:hover .tiktok-text {
+  text-shadow: 0 0 10px #00f2ff, 0 0 25px #ff00ff;
+  transform: scale(1.1);
+}
+/* FLOAT ANIMASI */
+@keyframes floatTik {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes floatTikHover {
+  0%,100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-8px) rotate(7deg); }
+}
+/* TOOLTIP */
+.tiktok-container .tiktok-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.tiktok-container:hover .tiktok-tooltip {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- YOUTUBE LOGO ANIMASI -->
+<a href="https://www.youtube.com/@AdaZao" target="_blank" class="youtube-logo flex items-center gap-3">
+  <div class="youtube-container relative w-16 h-16">
+    <img src="Screenshot 2025-12-29 101259.png" alt="YouTube Zaoplays" class="youtube-img">
+    <span class="youtube-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 rounded bg-black text-white text-sm font-bold opacity-0 transition-all duration-300">Zaoplays</span>
+  </div>
+  <span class="youtube-text text-white font-extrabold text-xl neon">Zaoplays</span>
+</a>
+
+<!-- TIKTOK LOGO ANIMASI-->
+<a href="https://www.tiktok.com/@zaoplays25" target="_blank" class="tiktok-logo flex items-center gap-3">
+  <div class="tiktok-container relative w-16 h-16">
+    <img src="Screenshot 2025-12-29 102021.png" alt="TikTok Zaoplays" class="tiktok-img">
+    <span class="tiktok-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 rounded bg-black text-white text-sm font-bold opacity-0 transition-all duration-300">zaoplays25</span>
+  </div>
+  <span class="tiktok-text text-white font-extrabold text-xl neon">zaoplays25</span>
+</a>
+
 <!-- LOADER -->
 <div id="loader">
-  <h1 class="text-6xl font-extrabold neon animate-pulse" style="animation:glitch .8s infinite">
+  <h1 class="text-8xl font-extrabold neon animate-pulse" style="animation:glitch .8s infinite">
     ZAOPLAYS
   </h1>
 </div>
@@ -107,7 +297,7 @@ canvas{position:fixed;inset:0;z-index:-1}
     <img src="Screenshot%202025-12-28%20121258.png" class="w-full h-full object-cover">
   </div>
 
-  <h1 class="text-6xl font-extrabold mt-8 neon">Zaoplays</h1>
+  <h1 class="text-8xl font-extrabold mt-8 neon">Zaoplays</h1>
   <p class="text-slate-400 mt-4 text-lg">Meme Kucing • Hiburan • Cyber Creator</p>
 
   <div class="mt-10 flex justify-center gap-4 flex-wrap">
@@ -131,28 +321,13 @@ canvas{position:fixed;inset:0;z-index:-1}
   </p>
 
   <div class="flex flex-col md:flex-row justify-center gap-6 max-w-2xl mx-auto">
-
-    <!-- SAWERIA -->
     <a href="https://saweria.co/dinovel" target="_blank" class="donate-card">
       <img src="Screenshot 2025-12-28 150133.png" class="h-12 mx-auto mb-4">
       <h3>Saweria</h3>
       <p>Donasi lokal Indonesia 🇮🇩</p>
     </a>
-
-
   </div>
 </section>
-
-<!-- QR POPUP -->
-<div id="qrModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
-  <div class="bg-slate-900 p-6 rounded-xl text-center border border-cyan-400">
-    <h3 class="text-xl font-bold neon mb-4">Scan QRIS</h3>
-    <img src="QRIS_KAMU.png" class="w-64 mx-auto rounded-lg">
-    <button onclick="closeQR()" class="mt-6 px-6 py-2 bg-cyan-500 rounded-full font-bold">
-      Tutup
-    </button>
-  </div>
-</div>
 
 <!-- STATS -->
 <section id="stats" class="max-w-4xl mx-auto py-24 text-center">
@@ -173,13 +348,11 @@ canvas{position:fixed;inset:0;z-index:-1}
   </div>
 </section>
 
-
 <footer class="text-center text-slate-500 py-12">
   © 2025 Zaoplays • web
 </footer>
 
-<!-- ==== SCRIPT ==== -->
-<script>
+<script> 
 lucide.createIcons();
 
 /* PARTICLES */
